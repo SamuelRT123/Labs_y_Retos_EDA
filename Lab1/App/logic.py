@@ -135,6 +135,15 @@ def load_books_tags(catalog, filename):
     :returns: Tamaño del conjunto de tags de los libros
     :rtype: int
     """
+    book_tags = catalog["book_tags"]
+    book_tags_file = os.path.join(data_dir, filename)
+    catalog["book_tags"] = set.load_set(book_tags, book_tags_file)
+
+    if set.is_empty(book_tags):
+        return 0
+    else:
+        return set.size(book_tags)
+
     # TODO: Mods Lab 1, integrar vista y logica
     # Implemente una función que cargue los tags de los libros en el catalogo.
     # La función debe recibir el catalogo y el nombre del archivo csv con los tags de los libros.
