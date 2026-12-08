@@ -1,9 +1,18 @@
-import os
+import importlib.util
+import subprocess
+import sys
 
+def ensure_pytest():
+    if importlib.util.find_spec("pytest") is None:
+        print("pytest no está instalado. Instalando...")
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "pytest"],
+            check=True,
+        )
 
 def execute_pytest_test(test_name):
-    os.system(f"pytest -v -k \"{test_name}\"")
-
+    ensure_pytest()
+    subprocess.run([sys.executable, "-m", "pytest", "-v", "-k", test_name])
 
 def print_test_options():
     print(" Bienvenido a las pruebas de EDA ".center(80, "="))
